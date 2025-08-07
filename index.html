@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="mt">
+<head>
+  <meta charset="UTF-8">
+  <title>Vokali Interattivi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Andika&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Andika', sans-serif;
+      background-color: #f9f5ff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #8e44ad;
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .vowel-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .vowel-button {
+      background-color: #ffcc00;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 28px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .vowel-button:hover {
+      background-color: #f39c12;
+    }
+
+    .level-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .level-button {
+      background-color: #66ccff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .level-button:hover {
+      background-color: #3399ff;
+    }
+
+    .word-list {
+      display: none;
+      margin-top: 30px;
+      font-size: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .word-list.active {
+      display: flex;
+    }
+
+    .word-box {
+      background-color: #ffe4e1;
+      border-radius: 20px;
+      padding: 24px 30px;
+      font-size: 32px;
+      color: #d35400;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      align-items: flex-end;
+      flex-wrap: nowrap;
+      min-width: max-content;
+    }
+
+    .letter-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .letter {
+      font-size: 38px;
+      line-height: 1;
+    }
+
+    .dot {
+      font-size: 14px;
+      color: black;
+      margin-top: 1px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+  <h1>Vokali Interattivi</h1>
+
+  <div class="vowel-buttons">
+    <button class="vowel-button" onclick="showLevels('a')">A</button>
+    <button class="vowel-button" onclick="showLevels('u')">U</button>
+    <button class="vowel-button" onclick="showLevels('i')">I</button>
+    <button class="vowel-button" onclick="showLevels('e')">E</button>
+    <button class="vowel-button" onclick="showLevels('ie')">IE</button>
+  </div>
+
+  <div id="levelButtons" class="level-buttons"></div>
+
+  <div id="wordsDisplay" class="word-list"></div>
+
+  <script>
+    const data = {
+      a: {
+        1: ["ta’", "ma’", "ra", "sa"],
+        2: ["tar", "mar", "sar", "dar", "art", "ras", "rat"]
+      },
+      u: {
+        1: ["bar", "but", "dum", "dur", "far", "ful", "mur"],
+        2: ["mus", "suf", "sum", "sur", "taf", "tul", "tut"]
+      },
+      i: {
+        1: ["bir", "dan", "din", "fil", "ħin", "iva", "min", "nar"],
+        2: ["pa", "par", "pil", "pum", "riħ", "sir", "tim", "tin", "tip"]
+      },
+      e: {
+        1: ["ċar", "elf", "ħut", "kif", "kok"],
+        2: ["kul", "le", "re", "te", "emu"]
+      },
+      ie: {
+        1: ["biex", "nies", "kien"]
+      }
+    };
+
+    function showLevels(vowel) {
+      const levelButtons = document.getElementById("levelButtons");
+      const wordsDisplay = document.getElementById("wordsDisplay");
+      wordsDisplay.classList.remove("active");
+      wordsDisplay.innerHTML = "";
+
+      const groups = Object.keys(data[vowel]);
+      levelButtons.innerHTML = groups.map(group => `
+        <button class="level-button" onclick="showWords('${vowel}', ${group})">Grupp ${group}</button>
+      `).join("");
+    }
+
+    function showWords(vowel, group) {
+      const words = data[vowel][group];
+      const wordsDisplay = document.getElementById("wordsDisplay");
+      wordsDisplay.innerHTML = "";
+
+      words.forEach(word => {
+        const wordBox = document.createElement("div");
+        wordBox.className = "word-box";
+
+        [...word].forEach(letter => {
+          const letterBox = document.createElement("div");
+          letterBox.className = "letter-box";
+          const dot = letter === "’" ? "" : "<div class='dot'>●</div>";
+          letterBox.innerHTML = `<div class="letter">${letter}</div>${dot}`;
+          wordBox.appendChild(letterBox);
+        });
+
+        wordsDisplay.appendChild(wordBox);
+      });
+
+      wordsDisplay.classList.add("active");
+    }
+  </script>
+</body>
+</html>
